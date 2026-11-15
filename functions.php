@@ -470,6 +470,10 @@ function redirect_page() {
             $urlto = home_url('/faq/');
             break;
 
+        case '/prorgams/':
+            $urlto = home_url('/faq/');
+            break;
+
         case '/schedule/':
             $urlto = home_url('/faq/');
             break;

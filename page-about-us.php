@@ -8,6 +8,17 @@ get_header();
 ?>
 <main id="primary" class="about-page">
     <?php while (have_posts()) : the_post(); ?>
+        <?php
+        $about_blocks = array();
+        $founder_blocks = array();
+        foreach (parse_blocks(get_the_content()) as $block) {
+            if ('founder-message' === ($block['attrs']['anchor'] ?? '')) {
+                $founder_blocks[] = $block;
+            } else {
+                $about_blocks[] = $block;
+            }
+        }
+        ?>
         <section class="about-hero" aria-labelledby="about-hero-title">
             <div class="about-hero__inner">
                 <div class="about-hero__content">
@@ -45,7 +56,11 @@ get_header();
                         <?php esc_html_e('Who We Are', 'calgarybrightminds-theme'); ?>
                     </h2>
                     <div class="who-we-are__copy">
-                        <?php the_content(); ?>
+                        <?php
+                        echo apply_filters('the_content', post_password_required()
+                            ? get_the_password_form()
+                            : serialize_blocks($about_blocks));
+                        ?>
 
                         <?php if (!post_password_required()) : ?>
                             <?php wp_link_pages(array(
@@ -58,69 +73,11 @@ get_header();
             </div>
         </section>
 
-        <section class="programs programs--about" id="our-programs" aria-labelledby="about-programs-title">
-            <div class="programs__header">
-                <h2 class="section-title programs__title" id="about-programs-title"><?php esc_html_e('Our Programs', 'calgarybrightminds-theme'); ?></h2>
-                <p class="programs__copy">
-                    <?php esc_html_e('Targeted learning support in key subject areas to help students build strong foundations and achieve their goals.', 'calgarybrightminds-theme'); ?></p>
-            </div>
-
-            <div class="programs__grid programs__grid-2-column">
-                <?php
-                $math_page = get_page_by_path('math-program');
-                $math_url = $math_page && 'publish' === $math_page->post_status
-                    ? get_permalink($math_page)
-                    : home_url('/about-us/math/');
-                ?>
-                <article class="program-card program-card--summary program-card--blue">
-                    <h3 class="program-card__title">
-                        <img src="<?php echo esc_url(get_theme_file_uri('/assets/icons/calculator-line.svg')); ?>" width="36" height="36" alt="">
-                        <?php esc_html_e('Math', 'calgarybrightminds-theme'); ?>
-                    </h3>
-                    <p class="program-card__copy">
-                        <?php esc_html_e('Build a strong understanding of key math concepts, improve problem-solving skills, and gain confidence at every level.', 'calgarybrightminds-theme'); ?>
-                    </p>
-                    <a class="button program-card__link" href="<?php echo esc_url($math_url); ?>">
-                        <?php esc_html_e('Explore Math', 'calgarybrightminds-theme'); ?>
-                    </a>
-                </article>
-
-                <?php
-                $writing_page = get_page_by_path('writing-program');
-                $writing_url = $writing_page && 'publish' === $writing_page->post_status
-                    ? get_permalink($writing_page)
-                    : home_url('/about-us/writing/');
-                ?>
-                <article class="program-card program-card--summary program-card--green">
-                    <h3 class="program-card__title">
-                        <img src="<?php echo esc_url(get_theme_file_uri('/assets/icons/file-edit-line.svg')); ?>" width="36" height="36" alt="">
-                        <?php esc_html_e('Writing', 'calgarybrightminds-theme'); ?>
-                    </h3>
-                    <p class="program-card__copy">
-                        <?php esc_html_e('Develop clear, confident, and effective writing skills through personalized instruction and practical practice.', 'calgarybrightminds-theme'); ?>
-                    </p>
-                    <a class="button program-card__link" href="<?php echo esc_url($writing_url); ?>">
-                        <?php esc_html_e('Explore Writing', 'calgarybrightminds-theme'); ?>
-                    </a>
-                </article>
-            </div>
-        </section>
-        <section class="personalized-banner" aria-labelledby="personalized-banner-title">
-            <div class="personalized-banner__panel">
-                <img
-                    class="personalized-banner__icon"
-                    src="<?php echo esc_url(get_theme_file_uri('/assets/icons/personalized-assessment.svg')); ?>"
-                    width="126"
-                    height="134"
-                    alt=""
-                    loading="lazy"
-                >
-                <div class="personalized-banner__content">
-                    <h2 class="section-title personalized-banner__title" id="personalized-banner-title"><?php esc_html_e('A Personalized Learning Approach', 'calgarybrightminds-theme'); ?></h2>
-                    <p class="personalized-banner__copy"><?php esc_html_e('Every child completes an assessment before entering the program and is matched with an appropriate peer group and instructor.', 'calgarybrightminds-theme'); ?></p>
-                </div>
-            </div>
-        </section>
+        <?php if ($founder_blocks && !post_password_required()) : ?>
+            <section class="founder-message" aria-label="<?php esc_attr_e('Message from our founder', 'calgarybrightminds-theme'); ?>">
+                <?php echo apply_filters('the_content', serialize_blocks($founder_blocks)); ?>
+            </section>
+        <?php endif; ?>
 
         <section class="contact-team" aria-labelledby="contact-team-title">
             <div class="contact-team__inner">

@@ -862,7 +862,7 @@ if (navToggle && navMenu) {
     });
 
     navMenu.addEventListener("click", (event) => {
-        if (event.target.closest(".nav__link, .nav__portal")) {
+        if (event.target.closest(".nav__link, .nav__submenu-link, .nav__portal")) {
             setMobileMenuState(false);
         }
     });

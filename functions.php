@@ -65,6 +65,13 @@ function calgarybrightminds_features()
 
 add_action('after_setup_theme', 'calgarybrightminds_features');
 
+function cbm_founder_editor_styles()
+{
+    add_theme_support('editor-styles');
+    add_editor_style('css/founder-editor.css');
+}
+add_action('after_setup_theme', 'cbm_founder_editor_styles');
+
 function calgarybrightminds_resource_hints($urls, $relation_type)
 {
     if ('preconnect' === $relation_type) {
@@ -465,10 +472,6 @@ function redirect_page() {
     $currenturl_relative = wp_make_link_relative($currenturl);
 
     switch ($currenturl_relative) {
-    
-        case '/prorgam/':
-            $urlto = home_url('/faq/');
-            break;
 
         case '/prorgams/':
             $urlto = home_url('/faq/');

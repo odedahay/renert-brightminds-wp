@@ -72,6 +72,16 @@
                     <li class="nav__item"><a class="nav__link <?php echo is_page('about-us') ? 'active' : ''; ?>" href="<?php echo esc_url(home_url('/about-us')); ?>">About Us</a>
                     </li>
                     <!-- <li class="nav__item"><a class="nav__link <?php echo (is_page('schedule') || is_post_type_archive('schedule') || is_singular('schedule')) ? 'active' : ''; ?>" href="<?php echo esc_url(home_url('/schedule')); ?>">Schedule</a></li> -->
+                    
+                    <li class="nav__item nav__item--dropdown">
+                        <a class="nav__link nav__link--dropdown <?php echo is_page(array('program', 'math', 'writing')) ? 'active' : ''; ?>" href="<?php echo esc_url(home_url('/program')); ?>">Program <svg class="nav__dropdown-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 15.0006L7.75732 10.758L9.17154 9.34375L12 12.1722L14.8284 9.34375L16.2426 10.758L12 15.0006Z"></path></svg>
+                        </a>
+                        <ul class="nav__submenu" aria-label="Programs">
+                            <li><a class="nav__submenu-link" href="<?php echo esc_url(home_url('/math')); ?>" <?php if (is_page('math')) echo 'aria-current="page"'; ?>>Math</a></li>
+                            <li><a class="nav__submenu-link" href="<?php echo esc_url(home_url('/writing')); ?>" <?php if (is_page('writing')) echo 'aria-current="page"'; ?>>Writing</a></li>
+                        </ul>
+                    </li>
+                    
                     <li class="nav__item"><a class="nav__link <?php echo is_page('contact') ? 'active' : ''; ?>" href="<?php echo esc_url(home_url('/contact')); ?>">Contact</a></li>
                     <li class="nav__item"><a class="nav__link <?php echo is_page('faq') ? 'active' : ''; ?>" href="<?php echo esc_url(home_url('/faq')); ?>">FAQs</a></li>
                 </ul>

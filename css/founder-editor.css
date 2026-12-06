@@ -1,0 +1,41 @@
+.editor-styles-wrapper .founder-message__panel {
+    background: #fffae9;
+    border-radius: 22.5px;
+    padding: 32px;
+    color: #000000;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.editor-styles-wrapper .founder-message__header {
+    border-top: 4px solid #fc7c02;
+    padding-top: 24px;
+}
+
+.editor-styles-wrapper .founder-message__title {
+    color: #002157;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.editor-styles-wrapper .founder-message__author {
+    color: #002157;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.editor-styles-wrapper .founder-message__quote {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .founder-message__title br {
+    display: none;
+  }
+
+  .founder-message__title {
+    font-size: clamp(18px, 5vw, 28px);
+    white-space: nowrap;
+  }
+}

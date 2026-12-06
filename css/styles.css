@@ -227,7 +227,7 @@ button {
 .nav__list {
     align-items: center;
     display: flex;
-    gap: 48px;
+    gap: 36px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -235,7 +235,7 @@ button {
 
 .nav__link {
     color: var(--color-ink);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 600;
     line-height: 1.5;
     position: relative;
@@ -255,6 +255,78 @@ button {
     left: 0;
     position: absolute;
     width: 100%;
+}
+
+.nav__item--dropdown {
+    position: relative;
+}
+
+.nav__link--dropdown {
+    align-items: center;
+    display: inline-flex;
+    gap: 8px;
+}
+
+.nav__dropdown-icon {
+    height: 30px;
+    width: 30px;
+    transition: transform 160ms ease;
+}
+
+.nav__submenu {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+    left: 0;
+    list-style: none;
+    margin: 0;
+    min-width: 180px;
+    opacity: 0;
+    padding: 8px;
+    position: absolute;
+    top: calc(100% + 14px);
+    transform: translateY(-6px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+    visibility: hidden;
+    z-index: 20;
+}
+
+.nav__item--dropdown::after {
+    content: "";
+    height: 14px;
+    left: 0;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+}
+
+.nav__item--dropdown:hover .nav__submenu,
+.nav__item--dropdown:focus-within .nav__submenu {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.nav__item--dropdown:hover .nav__dropdown-icon,
+.nav__item--dropdown:focus-within .nav__dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.nav__submenu-link {
+    border-radius: 6px;
+    color: var(--color-ink);
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 14px;
+}
+
+.nav__submenu-link:hover,
+.nav__submenu-link:focus-visible,
+.nav__submenu-link[aria-current="page"] {
+    background: var(--color-cream);
+    color: var(--color-orange);
 }
 
 .nav__portal {
@@ -1796,7 +1868,7 @@ button {
 }
 
 .who-we-are {
-    padding: clamp(32px, 4.17vw, 60px) var(--page-gutter);
+    padding: clamp(32px, 4.17vw, 40px) var(--page-gutter);
 }
 
 .who-we-are__inner {
@@ -1842,7 +1914,7 @@ button {
 }
 
 .who-we-are--program .who-we-are__title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(2.5rem, 5vw, 3.2rem);
     line-height: 0.98;
     max-width: 7em;
 }
@@ -1952,6 +2024,10 @@ button {
     max-width: 1280px;
 }
 
+.programs__actions--center {
+    text-align: center;
+}
+
 .programs--math + .contact-team {
     margin-block-start: 30px;
 }
@@ -2057,6 +2133,83 @@ button {
         padding-inline-start: 0;
     }
 }
+
+.founder-message {
+    padding: 0 var(--page-gutter) 30px;
+}
+
+.founder-message__panel {
+    background: var(--color-cream);
+    border-radius: 22.5px;
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    margin-inline: auto;
+    max-width: 1280px;
+    padding: clamp(28px, 4.17vw, 60px);
+}
+
+.founder-message__panel > .wp-block-group__inner-container {
+    display: contents;
+}
+
+.founder-message__panel .founder-message__header,
+.founder-message__panel .founder-message__quote {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.founder-message__header {
+    border-top: 4px solid var(--color-orange);
+    padding-top: 24px;
+}
+
+.founder-message__title {
+    color: var(--color-blue-dark);
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 15px 0;
+}
+
+.founder-message__author {
+    color: var(--color-blue-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 16px 0 0;
+}
+
+.founder-message__quote {
+    font-size: clamp(1rem, 1.39vw, 1.25rem);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.founder-message__quote p {
+    margin: 0 0 24px;
+}
+
+.founder-message__quote p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .founder-message__panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+  .founder-message__title br {
+    display: none;
+  }
+
+  .founder-message__title {
+    font-size: clamp(18px, 5vw, 28px);
+    white-space: nowrap;
+  }
+}
+
 
 .contact-team {
     background: var(--color-yellow);
@@ -2479,7 +2632,7 @@ button {
 .contact-intro {
     display: flex;
     flex-direction: column;
-    padding-top: 50px;
+    /* padding-top: 50px; */
 }
 
 .contact-pill {
@@ -2493,7 +2646,7 @@ button {
     gap: 8px;
     letter-spacing: 0.04em;
     line-height: 1.2;
-    margin: 0 0 45px;
+    margin: 0 0 25px;
     padding: 10px 20px;
     width: fit-content;
 }
@@ -2507,7 +2660,7 @@ button {
     background: linear-gradient(74deg, var(--color-navy) 0%, #4c57d4 72%);
     background-clip: text;
     color: transparent;
-    font-size: clamp(3.75rem, 5.8vw, 5rem);
+    font-size: 3.375rem;
     font-weight: 900;
     line-height: 1;
     margin: 0;
@@ -2544,6 +2697,15 @@ button {
     gap: 20px;
     padding: 20px;
 }
+
+@media (max-width: 1400px) {
+
+    .contact-info-card {
+        padding: 10px;
+    }
+}
+
+
 
 .contact-info-card__icon-wrap,
 .contact-hours__icon-wrap {
@@ -2833,12 +2995,48 @@ select.form-field__control option {
     resize: vertical;
 }
 
+.contact-form__consents {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.contact-form__consents .wpcf7-list-item {
+    display: block;
+    margin: 0;
+}
+
+.contact-form__consents label {
+    align-items: start;
+    color: #454545;
+    cursor: pointer;
+    display: grid;
+    font-size: 0.875rem;
+    gap: 10px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    line-height: 1.5;
+}
+
+.contact-form__consents input[type="checkbox"] {
+    accent-color: var(--color-navy);
+    cursor: pointer;
+    height: 20px;
+    margin: 1px 0 0;
+    width: 20px;
+}
+
+.contact-form__consents a {
+    color: var(--color-navy);
+    text-decoration: underline;
+}
+
 .contact-form__actions {
     align-items: flex-end;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     justify-content: space-between;
+    position: relative;
 }
 
 .contact-form[data-current-step="1"] .contact-form__actions {
@@ -2882,7 +3080,8 @@ select.form-field__control option {
     padding-right: 32px;
 }
 
-.contact-form__next:disabled {
+.contact-form__next:disabled,
+.contact-form__submit:disabled {
     cursor: not-allowed;
     opacity: 0.45;
 }
@@ -3348,7 +3547,35 @@ select.form-field__control option {
     margin-block-end: 1em;
 }
 
+@media (min-width: 1101px) and (max-width: 1662px) {
+    .contact-title{
+        font-size: 3.275rem;
+    }
+    .contact-info {
+        display: block;
+    }
+
+    .contact-info > * + * {
+        margin-top: 17px;
+    }
+}
+
+@media (width < 1280px) {
+ 
+    .contact-title br {
+        display: none;
+    }
+}
+
 @media (max-width: 1100px) {
+
+    .contact-info-card {
+        padding: 10px;
+    }
+       .contact-title {
+        white-space: nowrap;
+    }
+
     .nav__brand {
         --nav-logo-width: 284px;
     }
@@ -3519,6 +3746,7 @@ select.form-field__control option {
         flex-direction: column;
         gap: 18px;
         height: 100vh;
+        overflow-y: auto;
         left: 0;
         padding: 120px 22px 22px;
         position: fixed;
@@ -3536,6 +3764,22 @@ select.form-field__control option {
         align-items: flex-start;
         flex-direction: column;
         gap: 14px;
+    }
+
+    .nav__submenu {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        margin-top: 8px;
+        opacity: 1;
+        padding: 0 0 0 14px;
+        position: static;
+        transform: none;
+        visibility: visible;
+    }
+
+    .nav__item--dropdown::after {
+        display: none;
     }
 
     .nav__portal {
@@ -3671,7 +3915,7 @@ select.form-field__control option {
     }
 
     .contact-title {
-        font-size: 3.75rem;
+        font-size: 3.275rem;
     }
 
     .contact-pill {
@@ -4068,7 +4312,7 @@ select.form-field__control option {
     }
 
     .contact-title {
-        font-size: 3.25rem;
+        font-size: 1.625rem;
     }
 
     .contact-info {
@@ -4108,6 +4352,13 @@ select.form-field__control option {
     .contact-form__actions {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .contact-form .wpcf7-spinner {
+        bottom: 20px;
+        right: 0;
+        top: auto;
+        transform: none;
     }
 
     .thank-you-hero {

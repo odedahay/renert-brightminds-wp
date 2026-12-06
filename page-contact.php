@@ -10,7 +10,7 @@
                 <span>ACCEPTING ENROLMENTS</span>
             </p>
 
-            <h1 class="contact-title" id="contact-title">Speak with<br>our team</h1>
+            <h1 class="contact-title" id="contact-title">Speak with our team</h1>
             <p class="contact-copy"> The school year is in full swing, but enrolment is still open. Tell us about your child, and we'll match them with a program tailored to their pace and goals.</p>
 
             <div class="contact-info" aria-label="Contact details">

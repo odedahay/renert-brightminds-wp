@@ -35,7 +35,7 @@ $about_programs = array(
                             <li><a class="about-hero__home" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'calgarybrightminds-theme'); ?></a></li>
                             <li class="about-hero__current">
                                 <span class="about-hero__separator" aria-hidden="true">›</span>
-                                <a class="about-hero__home" href="<?php echo esc_url(home_url('/about-us/')); ?>"><?php esc_html_e('About Us', 'calgarybrightminds-theme'); ?></a>
+                                <a class="about-hero__home" href="<?php echo esc_url(home_url('/program')); ?>"><?php esc_html_e('Program', 'calgarybrightminds-theme'); ?></a>
                             </li>
                             <li class="about-hero__current">
                                 <span class="about-hero__separator" aria-hidden="true">›</span>
@@ -58,8 +58,8 @@ $about_programs = array(
                     <h2 class="section-title who-we-are__title" id="math-program-title">
                         <?php esc_html_e('About the Program', 'calgarybrightminds-theme'); ?>
                     </h2>
-                    <a class="button who-we-are__back" href="<?php echo esc_url(home_url('/about-us/')); ?>">
-                        <?php esc_html_e('Back to About Us', 'calgarybrightminds-theme'); ?>
+                    <a class="button who-we-are__back" href="<?php echo esc_url(home_url('/program')); ?>">
+                        <?php esc_html_e('Back to Program', 'calgarybrightminds-theme'); ?>
                     </a>
                 </header>
 
@@ -102,7 +102,7 @@ $about_programs = array(
             </div>
 
             <div class="programs__actions">
-                <a class="button program-card__link" href="<?php echo esc_url(home_url('/about-us/writing/')); ?>">
+                <a class="button program-card__link" href="<?php echo esc_url(home_url('/program/writing/')); ?>">
                     <?php esc_html_e('Explore Writing Program', 'calgarybrightminds-theme'); ?>
                 </a>
             </div>

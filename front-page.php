@@ -105,6 +105,9 @@
                 <p class="program-card__copy">Introduces students to advanced, discussion-based math explorations that encourage curiosity, discovery, and higher-level thinking.</p>
             </article> -->
         </div>
+        <div class="programs__actions programs__actions--center">
+            <a class="button button--primary" href="<?php echo esc_url(home_url('/program/')); ?>">Learn more</a>
+        </div>
     </section>
     <section class="process" aria-labelledby="process-title">
         <div class="process__inner">

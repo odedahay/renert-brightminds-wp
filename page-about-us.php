@@ -36,7 +36,7 @@ get_header();
                     <p class="about-hero__tagline"><?php esc_html_e('The Renert name families know and trust in education.', 'calgarybrightminds-theme'); ?></p>
                 </div>
 
-                <img class="about-hero__artwork" src="<?php echo esc_url(get_theme_file_uri('/assets/images/about-hero-artwork.png')); ?>" width="709" height="366" alt="">
+                <!-- <img class="about-hero__artwork" src="<?php //echo esc_url(get_theme_file_uri('/assets/images/about-hero-banner.png')); ?>" width="709" height="366" alt=""> -->
             </div>
         </section>
 

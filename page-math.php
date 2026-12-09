@@ -1,6 +1,6 @@
 <?php
 /**
- * Math program page template.
+ * Math programs page template.
  */
 defined('ABSPATH') || exit;
 
@@ -35,7 +35,7 @@ $about_programs = array(
                             <li><a class="about-hero__home" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'calgarybrightminds-theme'); ?></a></li>
                             <li class="about-hero__current">
                                 <span class="about-hero__separator" aria-hidden="true">›</span>
-                                <a class="about-hero__home" href="<?php echo esc_url(home_url('/program')); ?>"><?php esc_html_e('Program', 'calgarybrightminds-theme'); ?></a>
+                                <a class="about-hero__home" href="<?php echo esc_url(home_url('/programs')); ?>"><?php esc_html_e('Programs', 'calgarybrightminds-theme'); ?></a>
                             </li>
                             <li class="about-hero__current">
                                 <span class="about-hero__separator" aria-hidden="true">›</span>
@@ -44,7 +44,7 @@ $about_programs = array(
                         </ol>
                     </nav>
                     <h1 class="about-hero__title" id="math-hero-title">
-                        <?php esc_html_e('Math Program For Kids', 'calgarybrightminds-theme'); ?>
+                        <?php esc_html_e('Math Program for Kids', 'calgarybrightminds-theme'); ?>
                     </h1>
                 </div>
 
@@ -58,15 +58,13 @@ $about_programs = array(
                     <h2 class="section-title who-we-are__title" id="math-program-title">
                         <?php esc_html_e('About the Program', 'calgarybrightminds-theme'); ?>
                     </h2>
-                    <a class="button who-we-are__back" href="<?php echo esc_url(home_url('/program')); ?>">
+                    <a class="button who-we-are__back" href="<?php echo esc_url(home_url('/programs')); ?>">
                         <?php esc_html_e('Back to Program', 'calgarybrightminds-theme'); ?>
                     </a>
                 </header>
 
                 <div class="who-we-are__copy">
-                    <p><?php esc_html_e('The Renert Bright Minds Math program was created by Aaron and Moses Renert, two of Western Canada’s leading mathematics educators. Together, they bring over 40 years of combined experience teaching mathematics to over 25,000 students of all ages (kindergarten to university).', 'calgarybrightminds-theme'); ?></p>
-                    <p><?php esc_html_e('Our after-school Math program is based on the most successful mathematics programs in the world, including Singapore Math, Russian Mathematics, Harvard Math Circles, mental math, and multiplication tables to build strong problem-solving skills.', 'calgarybrightminds-theme'); ?></p>
-                    <p><?php esc_html_e('Our students progress through mathematical topics ahead of grade level, and when they encounter the same topics in school, they are already familiar with them and can handle them with ease. The longer students study with Renert Bright Minds, the more advanced they will be in mathematics and analytical reasoning as compared with their peers in school.', 'calgarybrightminds-theme'); ?></p>
+                    <?php the_content(); ?>
                 </div>
             </div>
         </section>
@@ -74,13 +72,13 @@ $about_programs = array(
         <section class="programs programs--about programs--math" aria-labelledby="math-learning-title">
             <div class="programs__header">
                 <h2 class="section-title" id="math-learning-title">
-                    <?php esc_html_e('What students learn', 'calgarybrightminds-theme'); ?>
+                    <?php esc_html_e('What Students Learn', 'calgarybrightminds-theme'); ?>
                 </h2>
             </div>
 
             <div class="programs__grid">
                 <article class="program-card program-card--summary program-card--learning">
-                    <h3 class="program-card__title"><?php esc_html_e('Mental Math Skill', 'calgarybrightminds-theme'); ?></h3>
+                    <h3 class="program-card__title"><?php esc_html_e('Mental Math Skills', 'calgarybrightminds-theme'); ?></h3>
                     <p class="program-card__copy">
                         <?php esc_html_e('We instill complete mastery of arithmetic by developing mental math skills.', 'calgarybrightminds-theme'); ?>
                     </p>
@@ -96,16 +94,16 @@ $about_programs = array(
                 <article class="program-card program-card--summary program-card--learning">
                     <h3 class="program-card__title"><?php esc_html_e('Creative Thinking', 'calgarybrightminds-theme'); ?></h3>
                     <p class="program-card__copy">
-                        <?php esc_html_e('We foster creative thinking and problem solving skills by working on puzzles, riddles, math Olympiads problems, chess, and games of logic. Classes are highly interactive, fun, and students participate throughout by sharing solutions and ideas. As a result, kids practice the concepts we teach because they have fun doing them.', 'calgarybrightminds-theme'); ?>
+                        <?php esc_html_e('We foster creative thinking and problem solving skills by working on puzzles, riddles, Math Olympiads problems, chess, and games of logic. Classes are highly interactive, fun, and students participate throughout by sharing solutions and ideas. As a result, kids practice the concepts we teach because they have fun doing them.', 'calgarybrightminds-theme'); ?>
                     </p>
                 </article>
             </div>
 
-            <div class="programs__actions">
-                <a class="button program-card__link" href="<?php echo esc_url(home_url('/program/writing/')); ?>">
-                    <?php esc_html_e('Explore Writing Program', 'calgarybrightminds-theme'); ?>
+            <!-- <div class="programs__actions">
+                <a class="button program-card__link" href="<?php //echo esc_url(home_url('/programs/writing/')); ?>">
+                    <?php //esc_html_e('Explore Writing Program', 'calgarybrightminds-theme'); ?>
                 </a>
-            </div>
+            </div> -->
         </section>
 
         <section class="contact-team" aria-labelledby="contact-team-title">

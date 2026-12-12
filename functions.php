@@ -473,8 +473,8 @@ function redirect_page() {
 
     switch ($currenturl_relative) {
 
-        case '/prorgams/':
-            $urlto = home_url('/faq/');
+        case '/prorgam/':
+            $urlto = home_url('/programs/');
             break;
 
         case '/schedule/':
